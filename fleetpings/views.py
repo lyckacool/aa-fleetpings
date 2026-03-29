@@ -300,7 +300,7 @@ def _create_optimer(request: WSGIRequest, ping_context: dict):
         doctrine=ping_context["doctrine"]["name"],
         system=ping_context["formup_location"],
         start=ping_context["formup_time"]["datetime_string"],
-        duration="N/A",
+        duration=ping_context["fleet_duration"] or "N/A",
         operation_name=ping_context["fleet_name"],
         fc=ping_context["fleet_commander"],
         post_time=timezone.now(),
